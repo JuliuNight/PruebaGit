@@ -21,4 +21,13 @@ public class CuentaBancaria {
             saldo -= monto;
         }
     }
+
+    public boolean transferir(CuentaBancaria destino, double monto) {
+        if (monto <= 0 || monto > saldo) {
+            return false;
+        }
+        this.saldo -= monto;
+        destino.depositar(monto);
+        return true;
+    }
 }
